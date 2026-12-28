@@ -46,9 +46,9 @@ tricode_map = {
 def get_proxy_list():
     resp = requests.get('https://free-proxy-list.net/')
     tables = pd.read_html(io.StringIO(resp.text))
-    df = next(t for t in tables if 'Https' in t.columns.str.replace(' ', ''))
-    df.columns = df.columns.str.replace(' ', '')
-    df = df[df['Country'] != 'United States']
+    df = next(t for t in tables if 'Protocol' in t.columns.astype(str).str.replace(' ', ''))
+    df.columns = df.columns.astype(str).str.replace(' ', '')
+    df = df[(df['Protocol'] == 'HTTPS') & (df['Country'] != 'United States')]
     return df[['IP:Port', 'Country']]
 
 
